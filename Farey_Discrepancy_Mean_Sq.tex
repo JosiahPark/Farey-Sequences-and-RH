@@ -1,0 +1,723 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}
+\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\e}{\mathrm e}\newcommand{\J}{\mathcal J}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert#1\rvert}\newcommand{\norm}[1]{\lVert#1\rVert}
+\numberwithin{equation}{section}\allowdisplaybreaks[2]
+\title[Farey discrepancy and sparse sampling]{Farey discrepancy, Gaussian smoothing, and sparse sampling of the zeta-zero boundary}
+\author{Josiah Park}
+\email{josiah.micah.park@gmail.com}
+\date{16 December 2026}
+\subjclass[2020]{Primary 11M26; Secondary 11M06, 11B57, 11N37}
+\keywords{Farey sequence, Mertens function, Riemann zeta function, Gaussian smoothing, sparse sampling, explicit formula, optimal transport, quadrature}
+\hypersetup{pdfauthor={Josiah Park},pdftitle={Farey discrepancy, Gaussian smoothing, and sparse sampling of the zeta-zero boundary},pdfkeywords={Farey discrepancy; Riemann zeta function; sparse sampling; Gaussian smoothing}}
+\begin{document}
+\begin{abstract}
+Let $\Theta$ denote the supremum of the real parts of the nontrivial zeros of the Riemann zeta function. We construct a signed contour expression for a Gaussian-smoothed Farey arithmetic sum and obtain an unconditional reconstruction error of order $(\log X)^{-K-1/2}$ for any fixed $K\ge1$. A holomorphic quadrature theorem shows that its negative part has exact growth exponent $\Theta-1/2$ even when restricted to the scales $X_n=\exp(an^{2/3})$, where $0<a\le(9\pi^2)^{1/3}$. Thus a one-sided bound at these scales is equivalent to the Riemann hypothesis. Invoking the external RH theorem of December 2026, we transfer refined Mertens estimates to the Farey discrepancy and derive a sharper quantitative subpower estimate for the Gaussian-smoothed expression. An additional application of Dirichlet GRH gives a log-free square-root remainder for a weighted inert-prime sum, also valid after removing higher prime powers or averaging over a fixed finite family. The weak Mertens conjecture is equivalent to a logarithmic dyadic Farey bound. Under RH, simple zeros and an additional negative-moment hypothesis on $\zeta'$, we derive a polylogarithmic pointwise bound and a logarithmic asymptotic in natural density with an explicit spectral constant. The asymptotic also yields precise conditional rates for optimal transport, equal-weight rational quadrature, rank error and local counting. The reconstruction and sampling results are unconditional; the arithmetic consequences use the external inputs stated in the paper.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+The classical Franel--Landau criterion \cite{franel,landau} relates the Riemann hypothesis to the discrepancy of reduced fractions in $[0,1]$. Although the original discrepancy is nonnegative, its arithmetic representation permits a different formulation: an upper bound for a signed sum. This makes it possible to exploit cancellation without estimating the entire discrepancy pointwise. Beyond zero detection, refined mean-square estimates quantify the distribution of rational sampling points, with consequences for transport distances, numerical integration, rank prediction and short-interval counts.
+
+The purpose of this paper is to develop this signed formulation in three steps. First, we express Farey discrepancy as a finite quadratic form and identify a Mellin transform whose poles detect zeta zeros. Second, we introduce Gaussian smoothing and reconstruct the smoothed sum from a finite M\"obius polynomial, with an error that tends to zero after normalization. Third, we replace the continuous scale variable by a sparse sequence, using holomorphic quadrature rather than pointwise interpolation. The resulting sampling theorem retains the exact growth exponent of the negative part, not merely the equivalence of two bounds.
+
+\Needspace{6\baselineskip}
+\subsection{Principal results}
+Write $\Theta=\sup_{\rho}\Rea\rho$, where $\rho$ ranges over the nontrivial zeros of $\zeta$. The expression $\J_K(X)$ and the smoothed sum $V^*(X)$ are defined in Section~3. Theorem~\ref{thm:reconstruction} establishes, without RH,
+\[
+ \J_K(X)=-\frac{V^*(X)}{\sqrt X}+O_K((\log X)^{-K-1/2}).
+\]
+For $X_n=\exp(an^{2/3})$ with $0<a\le(9\pi^2)^{1/3}$, Theorem~\ref{thm:sampling} gives
+\[
+ \limsup_{n\to\infty}\frac{\log(1+(\J_K(X_n))_-)}{\log X_n}
+ =\Theta-\tfrac12,
+\]
+where $t_-=\max(0,-t)$. In particular, the negative part is of subpower growth on the sampled sequence if and only if RH holds. The proof relies on the fact that the quadrature error is holomorphic throughout the open half-plane $\Rea s>1/2$ and therefore cannot cancel the poles in that region.
+
+Theorems~\ref{thm:rh} and~\ref{thm:quant} apply RH to transfer refined Mertens estimates to the unsmoothed Farey discrepancy and to obtain a sharper quantitative bound for the smoothed sum. Theorem~\ref{thm:inert} applies Dirichlet GRH to a related weighted prime sum. The latter argument is independent of the Farey sampling proof and illustrates the effect of smoothing on the error term in a prime-counting problem. Theorems~\ref{thm:weak-mertens} and~\ref{thm:farey-density} relate the weak Mertens conjecture to dyadic Farey means and, under a negative-moment hypothesis, give an asymptotic $E(n)\sim C_F(\log n)/n$ in natural density, with $C_F$ specified by the zeta zeros. The precise external inputs and scope are recorded in Section~\ref{sec:external-inputs}.
+
+\subsection{Relation to earlier work}
+The relation between Farey sums and zeta zeros has a substantial literature; see Kanemitsu and Yoshimoto~\cite{kanemitsu}, and, for a recent treatment of distances between parity-restricted Farey sets and zero boundaries, Kim and Zaharescu~\cite{kim}. The contour proof below belongs to the classical tradition of analytic trapezoidal quadrature (see Trefethen and Weideman~\cite{trefethen}). In a particularly close number-theoretic application, Holtz~\cite{holtz} proves that fourth-power sampling of a weighted inert-prime remainder preserves the poles of its Mellin transform in $\Rea s>1/2$, by bounding the trapezoidal error through variation estimates. Our approach uses Gaussian convolution and a curved cotangent contour instead, giving a holomorphic error on $\Rea s>1-9\pi^2/(2a^3)$ at the scales $\exp(an^{2/3})$. Its application here is to the signed Farey expression and its exact negative-part growth exponent. We do not claim priority for the general idea of pole-preserving sampling, or optimality of the permitted sampling constant. Section~6 treats the weighted inert-prime remainder studied in~\cite{holtz} as a separate consequence of GRH.
+
+\subsection{Applications to rational sampling and local distribution}\label{subsec:applications}
+The mean-square discrepancy is also a quantitative measure of the quality of a rational sampling grid. To state its implications, use the endpoint convention of Section~2: write $0=a_0<a_1<\cdots<a_m=1$ for the Farey sequence of order $n$, where $m=m_n\sim 3n^2/\pi^2$, and put
+\[
+ E(n)=\sum_{k=1}^m(a_k-k/m)^2,\qquad
+ \nu_n=\frac1m\sum_{k=1}^m\delta_{a_k}.
+\]
+Let $\lambda$ denote Lebesgue probability measure on $[0,1]$. The following deductions require no additional analytic estimates beyond those established later in the article.
+
+\medskip\noindent\emph{Optimal transport and numerical integration.}
+The endpoint convention matters here. Reflection permutes all $m+1$
+nodes, including zero. Removing zero leaves the sum unchanged, so
+\[
+ \sum_{k=1}^m a_k=\frac{m+1}{2}=\sum_{k=1}^m\frac{k}{m}.
+\]
+Put $I_k=((k-1)/m,k/m]$ and $d_k=a_k-k/m$. The map sending
+$I_k$ to $a_k$ pushes $\lambda$ forward to $\nu_n$. We claim that
+\begin{equation}\label{eq:app-transport}
+ W_2(\nu_n,\lambda)^2=\frac{E(n)}{m}+\frac1{3m^2}.
+\end{equation}
+
+\begin{proof}
+Write $c_j(t)=(a_j-t)^2$. Choose $p_1=0$ and, for $1\le j<m$, set
+\[
+ p_{j+1}-p_j=c_{j+1}(j/m)-c_j(j/m).
+\]
+Then
+\[
+ (c_{j+1}(t)-p_{j+1})-(c_j(t)-p_j)
+   =2(a_{j+1}-a_j)(j/m-t).
+\]
+For $t\in I_k$ this difference is nonpositive for $j<k$ and
+nonnegative for $j\ge k$. Thus $u(t)=\min_j(c_j(t)-p_j)$ equals
+$c_k(t)-p_k$ on $I_k$. Every coupling $\gamma$ of $\lambda$ and
+$\nu_n$ satisfies
+\[
+ \int (y-t)^2\,\dd\gamma(t,y)
+ \ge \int_0^1 u(t)\,\dd t+\frac1m\sum_{j=1}^m p_j
+ =\sum_{k=1}^m\int_{I_k}c_k(t)\,\dd t .
+\]
+The proposed map attains equality. The substitution $s=k/m-t$ gives
+\[
+ \int_{I_k}c_k(t)\,\dd t
+ =\int_0^{1/m}(d_k+s)^2\,\dd s
+ =\frac{d_k^2}{m}+\frac{d_k}{m^2}+\frac1{3m^3}.
+\]
+Summing and using $\sum_k d_k=0$ proves \eqref{eq:app-transport}.
+\end{proof}
+
+For the equal-weight Farey quadrature rule $I_n(f)=m^{-1}\sum_k f(a_k)$, every Lipschitz function satisfies
+\[
+ \left|I_n(f)-\int_0^1 f(x)\dd x\right|
+ \le \operatorname{Lip}(f)W_2(\nu_n,\lambda).
+\]
+In fact the same transport distance is the exact worst-case error over the Sobolev seminorm unit ball:
+\begin{equation}\label{eq:app-sobolev}
+ \sup_{\substack{f\in H^1(0,1)\\ \norm{f'}_{L^2}\le1}}
+ \left|I_n(f)-\int_0^1 f(x)\dd x\right|=W_2(\nu_n,\lambda).
+\end{equation}
+Here functions are taken in their continuous representatives. Indeed, if $N_n(x)=\#\{k:a_k\le x,\ 1\le k\le m\}$, integration by parts gives the quadrature error as $-\int_0^1 f'(x)(N_n(x)/m-x)\dd x$. Cauchy--Schwarz, with equality for a derivative proportional to the discrepancy, identifies the supremum with its $L^2$ norm. The identity $\int_0^1 (N_n(x)-mx+1/2)^2\dd x=mE(n)+1/12$ from Lemma~\ref{lem:farey}, and the zero mean of the centered discrepancy, yield \eqref{eq:app-sobolev}.
+
+In particular, the RH-only estimate in Theorem~\ref{thm:rh} gives
+\[
+ W_2(\nu_n,\lambda)\ll n^{-3/2}\exp\!\left(O\!\left(\sqrt{\frac{\log n}{\log\log n}}\right)\right),
+\]
+using the cited 2026 Mertens envelope. Under RH, simplicity of the zeros and the additional negative-moment hypothesis \eqref{eq:negative-moment}, Corollary~\ref{cor:pointwise-moments} improves this to $O(n^{-3/2}(1+\log n)^2)$ at every order. Under the same hypotheses Theorem~\ref{thm:farey-density} gives the sharper asymptotic
+\begin{equation}\label{eq:app-asymptotic}
+ W_2(\nu_n,\lambda)\sim \pi\sqrt{\frac{C_F}{3}}\,\frac{\sqrt{\log n}}{n^{3/2}}
+ \qquad\text{in natural density},
+\end{equation}
+where $C_F$ is the spectral constant in \eqref{eq:farey-constant}. Thus the zeta-zero constant determines the leading worst-case Sobolev quadrature error. This is a result for equal weights at the prescribed bounded-denominator rational nodes, not a claim of superiority to a uniform grid with the same number of nodes.
+
+\medskip\noindent\emph{Rank prediction.}
+The linear estimate $ma_k$ for the rank $k$ of a Farey fraction has root-mean-square error
+\[
+ \left(\frac1m\sum_{k=1}^m|ma_k-k|^2\right)^{1/2}=\sqrt{mE(n)}.
+\]
+Consequently the same density-one asymptotic gives
+\[
+ \sqrt{mE(n)}\sim\sqrt{\frac{3C_F}{\pi^2}}\,\sqrt{n\log n}.
+\]
+The pointwise upper bound from Corollary~\ref{cor:pointwise-moments} is $O(\sqrt n(1+\log n)^2)$ under its additional hypotheses. This quantifies the accuracy of the linear rank predictor for a uniformly selected Farey fraction; it does not by itself bound the complexity of an exact rank or search algorithm. For related local discrepancy and rank estimates see Tom\'as Garc\'ia~\cite{garcia-rank,garcia-local}.
+
+\medskip\noindent\emph{Distribution in shrinking intervals.}
+For $0<h<1$ let $N_n(x,h)=N_n(x+h)-N_n(x)$ on $0\le x\le1-h$. Since the counting error is the difference of two values of $D(x)=N_n(x)-mx+1/2$, the elementary inequality $|a-b|^2\le2|a|^2+2|b|^2$ and Lemma~\ref{lem:farey} imply
+\begin{equation}\label{eq:app-local}
+ \int_0^{1-h}|N_n(x,h)-mh|^2\dd x\le4mE(n)+\tfrac13.
+\end{equation}
+The right side is $O(n\log n)$ uniformly in $h$ along the density-one set of orders in Theorem~\ref{thm:farey-density}. In particular, for any sequence $h=h_n\to0$ with $n^{3/2}h_n/\sqrt{\log n}\to\infty$, Chebyshev's inequality gives relative counting error tending to zero in measure in the interval location $x$, along those orders. This mesoscopic statement does not address gap statistics at the mean-spacing scale $m^{-1}\asymp n^{-2}$.
+
+\medskip\noindent\emph{Resonance distributions.}
+Farey fractions also describe the fractional tune resonance locations of bounded order in accelerator models; see Tom\'as Garc\'ia~\cite{garcia-resonance}. The rank and interval-counting consequences above therefore give statistical bounds for these idealized resonance locations under the stated arithmetic hypotheses. They do not control resonance widths, strengths or dynamical stability, which require a separate physical model.
+
+\section{Farey discrepancy and the signed arithmetic sum}
+For a positive integer $n$, list the reduced fractions with denominators at most $n$ as $0=a_0<a_1<\cdots<a_m=1$, where $m=\sum_{q\le n}\varphi(q)$. Put
+\begin{gather*}
+ E(n)=\sum_{k=1}^m(a_k-k/m)^2,\qquad M(x)=\sum_{j\le x}\mu(j),\\
+ v(a)=M(n/a),\qquad G(a,b)=\frac{\gcd(a,b)^2}{ab}.
+\end{gather*}
+The classical Franel criterion is $E(n)\ll_\varepsilon n^{-1+\varepsilon}$ for every $\varepsilon>0$ if and only if RH. We give the identities needed for the later reductions.
+\begin{lemma}\label{lem:farey}
+One has
+\begin{equation}\label{eq:matrix}
+ 12mE(n)+1=v^{\mathsf T}Gv=\sum_{d\le n} w(d)F(n/d)^2,
+\end{equation}
+where
+\begin{gather*}
+ w(d)=\prod_{p\mid d}(1-p^{-2}),\qquad f(j)=\frac1j\prod_{p\mid j}(1-p),\\
+ F(x)=\sum_{a\le x}\frac{M(x/a)}a=\sum_{j\le x}f(j).
+\end{gather*}
+In particular, $|f(j)|\le1$ and $1/\zeta(2)\le w(d)\le1$.
+\end{lemma}
+\begin{proof}
+For $h\ge1$ the Ramanujan sum identity gives $S_n(h)=\sum_{k=1}^m\e^{2\pi iha_k}=\sum_{d\mid h,\,d\le n}dM(n/d)$. Let $N(x)=\#\{1\le k\le m:a_k\le x\}$ and consider $D(x)=N(x)-mx+1/2$ periodically, with a jump at the endpoint. Reflection gives zero mean. Integrating the derivative of $D^3$ between jumps, whose sizes are $3m^2(a_k-k/m)^2+1/4$, gives $\int_0^1D^2=mE(n)+1/12$. Parseval and integration by parts therefore yield
+\[
+ mE(n)+\tfrac1{12}=\frac1{2\pi^2}\sum_{h\ge1}\frac{|S_n(h)|^2}{h^2}.
+\]
+Expanding and summing over multiples of $\operatorname{lcm}(a,b)$ proves the first equality of \eqref{eq:matrix}. The identity $\sum_{d\mid r}J_2(d)=r^2$ factors $G=B^{\mathsf T}B$ with $B(d,a)=\sqrt{J_2(d)}\,1_{d\mid a}/a$, yielding the second equality. Expanding the divisor sum defining $F$ gives $f=\mu*(1/j)$ and the stated product. The elementary bounds follow immediately.
+\end{proof}
+
+For the reverse Franel implication, retaining only $h=1$ in Parseval gives
+\[|M(n)|^2\le (\pi^2/6)(12mE(n)+1).\]
+Together with the classical Mertens equivalence \cite{titchmarsh} and the forward estimate in Theorem \ref{thm:rh} below, this recovers the classical criterion.
+
+Define $b(v)=\int_1^2 1_{tv\le1}\dd t$ for $v>0$, and
+\begin{equation}\label{eq:V}
+ V(X)=\sum_{j\ge1}f(j)b(j/X)=\int_1^2 F(X/t)\dd t,\quad
+ W(s)=\int_1^2 t^{-s}\dd t.
+\end{equation}
+The weight $b$ is nonnegative, equals $1$ on $(0,1/2]$, and vanishes on $[1,\infty)$. It averages over a multiplicative interval. In particular, $V(X)=0$ for $X<1$ and $|V(X)|\le X$. The Mellin identity, initially for $\Rea s>1$, is
+\begin{equation}\label{eq:mellin}
+ \int_0^\infty V(X)X^{-s-1}\dd X=\frac{W(s)\zeta(s+1)}{s\zeta(s)}.
+\end{equation}
+It follows from absolute convergence of the divisor series and the Mellin transform $W(s)/s$ of $b$. The zeros of $W(s)=(2^{1-s}-1)/(1-s)$ have real part $1$; at $s=1$ its value is $\log2$. Thus the right side has a pole of full multiplicity at every zeta zero in $0<\Rea s<1$.
+
+\begin{lemma}[Positivity principle]\label{lem:landau}
+A Mellin or generalized Dirichlet transform with nonnegative measure and finite real abscissa of convergence $c$ has a singularity at $c$. In particular, if it continues meromorphically to $\Rea s>\theta$ and is regular at all real points there, its abscissa is at most $\theta$.
+\end{lemma}
+\begin{proof}
+Write the Mellin variable in logarithmic coordinates. For a Laplace transform of a nonnegative measure on $[0,\infty)$, the Taylor expansion at a real point just right of the abscissa has nonnegative terms when expanded toward the left. If regular at $c$, choose the point sufficiently close that the disk extends to a real point left of $c$. Tonelli's theorem then identifies the finite Taylor sum limit with the integral at that point, contradicting the abscissa. The same argument covers a discrete measure with positive weights. A compact initial interval changes the transform by an entire function.
+\end{proof}
+
+For $1/2<\theta<1$, a bound $V(X)\le C X^\theta$ makes $C X^\theta-V(X)$ nonnegative on $[1,\infty)$. Its transform is regular at real $s>\theta$: $\zeta$ has no real zero in $(0,1)$ by the alternating eta series, and $1/\zeta$ vanishes at $1$. Lemma \ref{lem:landau} and \eqref{eq:mellin} then exclude every zero with $\Rea\rho>\theta$. This is the one-sided mechanism behind the sparse test.
+
+\section{Gaussian reconstruction with inverse-logarithmic error}
+Gaussian smoothing is useful because its Mellin multiplier is entire and has no zeros. It also supplies rapid decay on vertical contours. Let $Z$ be a standard real Gaussian random variable, $b^*(v)=\mathbb E[b(ve^{-Z})]$, and $V^*(X)=\mathbb E[V(Xe^Z)]$. Then
+\begin{equation}\label{eq:smooth}
+ \begin{aligned}
+ V^*(X)&=\sum_{j\ge1}f(j)b^*(j/X)\\
+ &=\frac1{2\pi i}\int_{(c)} e^{s^2/2}\frac{W(s)\zeta(s+1)}{s\zeta(s)}X^s\dd s\quad(c>1).
+ \end{aligned}
+\end{equation}
+Absolute convergence follows from $|f|\le1$, $|V(X)|\le X$, and Gaussian moments. For every $A>1$, $|V^*(X)|\le e^{A^2/2}X^A$ when $X<1$, by $|V(y)|\le y^A$ on $y\ge1$. The Mellin contribution of $(0,1)$ is consequently entire.
+
+Put $D_H(s)=\sum_{a\le H}\mu(a)a^{-s}$, $C_*=e^{1/2}\zeta(2)\log2$, and $s_t=1/2+it$. For integer $H\ge1$ and $T\ge1$, define
+\begin{align}
+ I_{X;H,T}&=\frac1\pi\Rea\int_0^T e^{s_t^2/2}\frac{W(s_t)}{s_t}\zeta(s_t+1)\zeta(s_t)D_H(s_t)^2X^{it}\dd t,\label{eq:I}\\
+ \J_{H,T}(X)&=I_{X;H,T}+C_*\sqrt X D_H(1)^2.\label{eq:J}
+\end{align}
+The square inside the integral is the ordinary complex square, not the squared modulus. The second term in $\J_{H,T}$ is the residue at $s=1$ in the contour reconstruction. It is nonnegative, because $D_H(1)$ is real.
+
+\begin{theorem}[Canonical reconstruction, unconditional]\label{thm:reconstruction}
+Fix $K\ge1$. For sufficiently large $L=\log X$, let $r=\sqrt L$ and
+\begin{equation}\label{eq:cutoffs}
+ d_K=\frac{r+1}{2}+\frac{K\log L}{r},\quad
+ H_K=\lceil\sqrt X e^{d_K}\rceil,\quad
+ T_K=\sqrt{L+2d_K+2K\log L}.
+\end{equation}
+With $\J_K=\J_{H_K,T_K}$, one has
+\begin{equation}\label{eq:reconstruction}
+ \J_K(X)=-\frac{V^*(X)}{\sqrt X}+O_K(L^{-K-1/2}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $E_H=1/\zeta-D_H$ on $\Rea s>1$. The exact identity
+\begin{align*}
+ \frac{\zeta(s+1)}{\zeta(s)}
+ &=2\zeta(s+1)D_H-\zeta(s+1)\zeta(s)D_H^2\\
+ &\quad+\zeta(s+1)\zeta(s)E_H^2.
+\end{align*}
+leads to three terms after smoothing. We estimate the omitted square and the linear term separately, and then shift the contour for the quadratic term.
+
+\emph{The omitted square.} Since $b^*(v)\le e^{A^2/2}v^{-A}$ and $\sum_{a>H}a^{-A}\le H^{1-A}/(A-1)$, the last term $\mathcal R_H$ is bounded by
+\begin{equation}\label{eq:tail}
+ |\mathcal R_H(X)|\le \frac{\zeta(A)\zeta(A+1)e^{A^2/2}X^AH^{2(1-A)}}{(A-1)^2}\quad(A>1).
+\end{equation}
+Use $A=2d_K$; the exponential is at most $\exp(L+2d_K-2d_K^2)$. For $h=K\log L/r$ the exponent equals $L/2+1/2-2rh-2h^2$, and $(A-1)^2\asymp L$. After division by $\sqrt X$ the bound is $O_K(L^{-2K-1})$.
+
+\emph{The linear term.} Let $B_X(a)=\sum_{j\ge1} b^*(aj/X)/j$. It is decreasing, nonnegative and at most $L+2$ for $X\ge1$, by averaging the harmonic sum bound. Abel summation bounds the linear term by $2(L+2)\max_{t\le H}|M(t)|$. The classical unconditional Vinogradov--Korobov Mertens estimate \cite{lee,leong} is
+\[
+ M(t)\ll t\exp\{-c(\log t)^{3/5}(\log\log t)^{-1/5}\}.
+\]
+For the maximum up to $H$, split at $\sqrt H$ and reduce $c$ if necessary. Since $d_K=O_K(\sqrt L)$ and $L^{3/5}(\log L)^{-1/5}/\sqrt L\to\infty$, the normalized linear term is smaller than any fixed inverse power of $L$.
+
+\emph{The quadratic term.} Shift its Mellin contour to $\Rea s=1/2$. Its only crossed pole is at $1$, of residue $C_*XD_H(1)^2$. This shift involves $\zeta$ in the numerator, not its reciprocal. The horizontal sides vanish by Gaussian decay. On the new line $|W(s)|\le1$, $|\zeta(s+1)|\le3$, $|D_H(s)|\le2\sqrt H$, and
+\[
+ |\zeta(s)/s|\le |s-1|^{-1}+2\le4,
+\]
+from the integral representation of $\zeta$. Thus the normalized vertical tail is at most $20H e^{-T^2/2}/T$ (use $\int_T^\infty e^{-t^2/2}\dd t\le e^{-T^2/2}/T$). At \eqref{eq:cutoffs}, this is $O_K(L^{-K-1/2})$. The quadratic term is subtracted in the algebraic identity; pairing the two conjugate contour halves gives exactly the sign and coefficient in \eqref{eq:J}. Combining the three errors proves \eqref{eq:reconstruction}.
+\end{proof}
+
+\section{Sparse sampling and the zero boundary}
+The reconstruction theorem controls the error at each scale, but does not justify interpolation between scales: the truncation length $H_K$ jumps. We therefore sample the entire Gaussian convolution instead. The next lemma isolates the analytic quadrature statement from its number-theoretic application.
+\begin{lemma}[Holomorphic quadrature]\label{lem:quad}
+Let $g:\R\to\C$ be measurable with $|g(v)|\le Ce^v$, and let $A$ be its convolution with the standard Gaussian. For $a>0$ set $p(z)=az^{2/3}$ on $\Rea z>0$ (principal branch), $u_n=an^{2/3}$ and $w_n=(2a/3)n^{-1/3}$. Then
+\begin{equation}\label{eq:quad}
+ \sum_{n\ge1} w_n A(u_n)e^{-su_n}-\int_0^\infty A(u)e^{-su}\dd u
+\end{equation}
+initially defined for $\Rea s>1$, extends holomorphically to $\Rea s>1-9\pi^2/(2a^3)$.
+\end{lemma}
+\begin{proof}
+Write $A(z)=(2\pi)^{-1/2}\int_{\R}g(v)e^{-(v-z)^2/2}\,\dd v$. Gaussian domination on compact sets makes $A$ entire and gives
+$|A(x+iy)|\le C\exp(x+1/2+y^2/2)$. Set $F_s(z)=p'(z)A(p(z))e^{-sp(z)}$. Integrate $\pi\cot(\pi z)F_s(z)$ counterclockwise along the boundary between the curves $z=x\pm icx^{2/3}$, $1/2\le x\le B=N+1/2$, with vertical end segments, where $c>0$. The residues give $\sum_{n\le N}F_s(n)$, since $p(n)=u_n$ and $p'(n)=w_n$. On the upper and lower boundary halves subtract respectively the constants $-i\pi$ and $i\pi$ from the cotangent kernel. The constant contributions together, divided by $2\pi i$, equal $\int_{1/2}^B F_s(x)\dd x$ by Cauchy's theorem. The residual kernels have size at most $2\pi/(e^{2\pi|y|}-1)$, and on half-integer vertical lines at most $2\pi/(e^{2\pi|y|}+1)$.
+
+For $x\ge1$, $|y|\le cx^{2/3}$, vertical integration and Taylor's theorem give
+\begin{align*}
+ |\Ima p(x+iy)|&\le\tfrac{2a}{3}x^{-1/3}|y|,\\
+ \Rea p(x+iy)&=ax^{2/3}+O_{a,c}(1),\\
+ |p'(x+iy)|&\le\tfrac{2a}{3}x^{-1/3}.
+\end{align*}
+Hence on a curved edge, writing $s=\sigma+i\tau$, the residual integrand is bounded on compact sets of $s$ by a constant times
+\[
+ x^{-1/3}\exp\left\{\left[a(1-\sigma)+\tfrac{2a^2c^2}{9}-2\pi c\right]x^{2/3}+\tfrac{2ac}{3}|\tau|x^{1/3}\right\}.
+\]
+Choose $c=9\pi/(2a^2)$. The leading coefficient is $a(1-\sigma)-9\pi^2/(2a^2)$, strictly negative on compact subsets of the claimed half-plane. This gives an integrable majorant (substitute $x=v^3$) and locally uniform convergence of both curved-edge integrals. On the right vertical edge $B^{-2/3}y^2\le c|y|$, and $2a^2c/9-2\pi=-\pi$. For $\sigma>1$ its residual integral is bounded by a constant times
+$B^{-1/3} e^{-a(\sigma-1)B^{2/3}}\int_{\R}e^{-\pi|y|/2}\dd y$, tending to zero. The left segment is compact. Substitution $u=p(x)$ in the real integral and restoration of the missing compact interval prove the extension of \eqref{eq:quad}.
+\end{proof}
+
+\begin{theorem}[Exact sampled exponent]\label{thm:sampling}
+Let $\Theta$ be the supremum of the real parts of the nontrivial zeros of $\zeta$. Fix $K\ge1$ and let $0<a\le(9\pi^2)^{1/3}$. For $X_n=e^{an^{2/3}}$ and $t_-=\max(0,-t)$, one has unconditionally
+\begin{equation}\label{eq:sampling}
+ \limsup_{n\to\infty}\frac{\log(1+(\J_K(X_n))_-)}{an^{2/3}}=\Theta-\tfrac12.
+\end{equation}
+The same identity holds for a real reconstruction $J(X)$ whenever, for each $\eta>0$,
+\[
+ J(X)+V^*(X)/\sqrt X=O_\eta(X^\eta).
+\]
+\end{theorem}
+\begin{proof}
+Apply Lemma \ref{lem:quad} to $g(v)=V(e^v)$. Its convolution is $A(u)=V^*(e^u)$. Using \eqref{eq:smooth} and the entire correction for the negative-$u$ integral gives
+\begin{equation}\label{eq:sampletransform}
+ \sum_{n\ge1}w_n A(u_n)e^{-su_n}=e^{s^2/2}\frac{W(s)\zeta(s+1)}{s\zeta(s)}+E(s),
+\end{equation}
+where $E$ is holomorphic on $\Rea s>1/2$. In particular every zeta zero with real part strictly between $1/2$ and $1$ gives a pole of full multiplicity. If $A(u_n)\le Ce^{\theta u_n}$, $1/2<\theta<1$, subtract \eqref{eq:sampletransform} from $C\sum_n w_n e^{-(s-\theta)u_n}$; the resulting nonnegative Dirichlet series is regular on the real axis above $\theta$. Lemma \ref{lem:landau} excludes all poles there and implies $\Theta\le\theta$.
+
+\emph{Upper bound for the exponent.} When $\Theta<1$, shift \eqref{eq:smooth} to any fixed $\sigma\in(\Theta,1)$. The local reciprocal estimate proved in Lemma \ref{lem:recip} below, with the positive fixed distance $\sigma-\Theta$ in place of $1/L$, gives polynomial growth of $1/\zeta$ there and on the intervening horizontal edges. Gaussian decay justifies the shift and yields $V^*(X)=O_\sigma(X^\sigma)$. If $\Theta=1$, the elementary estimate $|V^*(X)|\le e^{1/2}X$ suffices. Thus the upper exponent of the negative part is at most $\Theta-1/2$. 
+
+\emph{Lower bound for the exponent.} If $\Theta>1/2$ and the sampled exponent were strictly smaller, choose $\theta<\Theta$ with $\theta-1/2$ strictly above it. Equation \eqref{eq:reconstruction} implies $A(u_n)\le Ce^{\theta u_n}$, a contradiction. If $\Theta=1/2$, nonnegativity gives the lower bound. Finally, $|x_--y_-|\le |x-y|$ and adding a subpower error cannot change a nonnegative limsup exponent. This proves the assertion for all specified reconstructions.
+\end{proof}
+\begin{corollary}[One-sided sampled criterion]\label{cor:criterion}
+For each fixed $K\ge1$ and $0<a\le(9\pi^2)^{1/3}$, RH is equivalent to the assertion that for every $\varepsilon>0$ there exists $C_{\varepsilon,K,a}$ such that
+\[
+ \J_K(X_n)\ge -C_{\varepsilon,K,a}X_n^\varepsilon\qquad(n\ge1).
+\]
+The finitely many initial values may be defined using any finite real cutoff convention.
+\end{corollary}
+\begin{proof}
+The inequality for all $\varepsilon>0$ is equivalent to the vanishing of the nonnegative limsup in Theorem~\ref{thm:sampling}. By the functional equation, $\Theta=1/2$ is equivalent to RH. Finite initial exceptions are absorbed into the constant.
+\end{proof}
+
+At $a=(9\pi^2)^{1/3}$, the number of sampled scales through $\log X=L$ equals $\lfloor L^{3/2}/(3\pi)\rfloor$, a reduction by the asymptotic factor $8/(3\pi)$ compared with $a=4$. For $L=100,1000,10000$ the counts are respectively $106,3355,106103$. No finite initial segment proves the asymptotic criterion. The theorem does not assert that the largest permitted $a$ is optimal among other quadrature methods.
+
+\section{Consequences of the Riemann hypothesis}
+In this section we invoke the external classical RH theorem~\cite{openai,sutherland,rubinstein}. The preceding sampling equivalence requires only a one-sided bound; in fact, RH supplies an absolute bound valid at every scale.
+The usual bound $M(x)\ll_\varepsilon x^{1/2+\varepsilon}$ (see \cite[Theorem 14.25(C)]{titchmarsh}) is sufficient for the exponent criterion but is not the sharpest available input. Soundararajan~\cite{sound} obtained the factor $\exp((\log x)^{1/2}(\log\log x)^{14})$ in place of $x^\varepsilon$. Balazard and de Roton~\cite{balazard} reduced $14$ to $5/2+\eta$ for any $\eta>0$. More recently, the preprint of Bui, Florea and Heycock~\cite[Theorem 1.4, $k=1$]{bfh} gives a factor $\exp(C\sqrt{\log x/\log\log x})$. All three results assume RH. We state the transfer to Farey quantities in a form that accommodates these bounds.
+
+\begin{theorem}[Quantitative all-scale Farey bounds]\label{thm:rh}
+Assume RH. For sufficiently large $x$, put
+\begin{align*}
+ B_\eta(x)&=\exp\bigl((\log x)^{1/2}(\log\log x)^{5/2+\eta}\bigr),\qquad \eta>0,\\
+ B_C(x)&=\exp\bigl(C\sqrt{\log x/\log\log x}\bigr).
+\end{align*}
+Extend each envelope to a positive, nondecreasing function on $[1,\infty)$ by holding it constant below a sufficiently large threshold. Let $B$ be either $B_\eta$, using \cite{balazard}, or $B_C$ with $C>0$ as supplied by the 2026 preprint \cite{bfh}. For sufficiently large $n$, write $L=\log n$ and $g(u)=\log B(e^u)$. Then
+\begin{align}
+ |M(x)|+|F(x)|&\ll \sqrt{x}\,B(x),\label{eq:MF}\\
+ E(n)&\ll \frac{B(n)^2}{n}\left(1+\frac{L}{g(L)}\right),\label{eq:fareybound}\\
+ |V(X)|+|V^*(X)|&\ll\sqrt X\,B(X),\label{eq:weightedtransfer}\\
+ |\J_K(X)|&\ll_K B(X).\label{eq:finished}
+\end{align}
+The implied constants may depend on the chosen envelope. In particular, for every $\varepsilon>0$, $|\J_K(X)|\ll_{\varepsilon,K}X^\varepsilon$, so the signed inequality in Corollary~\ref{cor:criterion} holds at every sampled scale (with finite initial exceptions absorbed into the constant). The Gaussian contour estimate of Theorem~\ref{thm:quant} is sharper than either envelope for $V^*/\sqrt X$ and $\J_K$.
+\end{theorem}
+\begin{proof}
+The bound for $M$ is the cited input. Monotonicity of $B$ gives
+\[
+ |F(x)|\le\sum_{a\le x}\frac{|M(x/a)|}{a}
+ \ll \sqrt x B(x)\sum_{a\ge1}a^{-3/2}.
+\]
+Inserting this in the nonnegative quadratic identity \eqref{eq:matrix}, but retaining the varying envelope, gives
+\[
+ 12mE(n)+1\ll n\sum_{d\le n}\frac{B(n/d)^2}{d}.
+\]
+The summand, extended to real $d\in[1,n]$, is nonincreasing. Integral comparison and the change of variables $u=\log(n/t)$ give
+\[
+ \sum_{d\le n}\frac{B(n/d)^2}{d}
+ \le B(n)^2+\int_0^L e^{2g(u)}\dd u.
+\]
+For either profile, $g(u)$ is eventually positive and increasing, $g(L/2)\sim 2^{-1/2}g(L)$, and $ug'(u)/g(u)\to1/2$. In particular there is a constant $c>0$ such that $g'(u)\ge c g(L)/L$ for $L/2\le u\le L$, for all sufficiently large $L$. Hence
+\begin{align*}
+ \int_{L/2}^L e^{2g(u)}\dd u
+ &\le e^{2g(L)}\int_0^{L/2}e^{-2c g(L)v/L}\dd v\\
+ &\ll e^{2g(L)}L/g(L).
+\end{align*}
+The remaining integral over $[0,L/2]$ is at most $(L/2)e^{2g(L/2)}$, which is also $O(e^{2g(L)}L/g(L))$ since $g(L)\to\infty$ and $g(L/2)/g(L)\to 2^{-1/2}<1$. Since $m\asymp n^2$, this proves \eqref{eq:fareybound}. Averaging $F(X/t)$ for $1\le t\le2$ proves the bound for $V$ in \eqref{eq:weightedtransfer}.
+
+For Gaussian smoothing, note that the logarithmic profiles $u\mapsto\log B(e^u)$ of both envelopes have nonnegative derivatives tending to zero for sufficiently large $u$. With the constant extension chosen above, the profiles are nondecreasing and $1/4$-Lipschitz on $u\ge0$. Thus $B(Xe^z)\le B(X)e^{z_+/4}$ whenever $X\ge1$ and $Xe^z\ge1$, where $z_+=\max(0,z)$. As $V$ vanishes below $1$, Gaussian averaging gives
+\[
+ |V^*(X)|\ll \sqrt X B(X)\,\mathbb E[e^{Z/2+Z_+/4}]
+ \ll\sqrt X B(X).
+\]
+The reconstruction identity \eqref{eq:reconstruction} now yields \eqref{eq:finished}. Both profiles are $o(u)$ as $u\to\infty$; consequently the subpower conclusion follows. The classical estimates $F(x)\ll_\varepsilon x^{1/2+\varepsilon}$ and $E(n)\ll_\varepsilon n^{-1+\varepsilon}$ are also recovered.
+\end{proof}
+
+In particular, with $L=\log n$, the Bui--Florea--Heycock input gives
+\[
+ E(n)\ll \frac{\sqrt{L\log L}}{n}\exp\left(2C\sqrt{\frac{L}{\log L}}\right).
+\]
+Using Balazard--de Roton instead gives, for each $\eta>0$,
+\[
+ E(n)\ll_\eta \frac{\sqrt L}{n(\log L)^{5/2+\eta}}
+ \exp\left(2\sqrt L(\log L)^{5/2+\eta}\right).
+\]
+Both improve the prefactor $1+\log n$ from taking the maximum of the envelope in the divisor sum. The prefactors may alternatively be absorbed by slightly increasing the exponential constants. These are transfers of existing Mertens estimates, not improvements to those estimates themselves. The older input suffices for all the qualitative conclusions and does not require the 2026 preprint.
+
+For completeness, a direct contour estimate also follows from the same envelope. Partial summation yields
+\begin{gather*}
+ D_H(s)=M(H)H^{-s}+s\int_1^H M(u)u^{-s-1}\dd u,\\
+ |D_H(1/2+it)|\ll (1+|t|)(1+\log H)B(H).
+\end{gather*}
+Gaussian decay in \eqref{eq:I} therefore gives $|I_{X;H,T}|\ll (1+\log H)^2B(H)^2$, uniformly in $T$. Also $\sum\mu(a)/a=0$ by partial summation and continuity of $1/\zeta(s)$ at $s=1$. Using $B(u)\le B(H)(u/H)^{1/4}$ for $u\ge H$, the tail estimate gives $|D_H(1)|\ll H^{-1/2}B(H)$. Since $H_K\ge\sqrt X$, the residue contribution to $\J_K$ is $O(B(H_K)^2)$. This proves subpower control directly, although reconstruction and the next theorem give substantially better bounds for the combined expression.
+
+\Needspace{6\baselineskip}
+\subsection{A quantitative Gaussian estimate}
+\begin{lemma}[Local reciprocal bound]\label{lem:recip}
+Suppose $\zeta$ has no zeros in $\Rea s>\beta$, where $1/2\le\beta\le1$. Let $L\ge1$, $\beta+1/L\le\sigma\le2$, and set $P(t)=\log(20(|t|+5)^2)$. With the reciprocal defined by continuity at $1$,
+\begin{equation}\label{eq:local}
+ |1/\zeta(\sigma+it)|\le (|t|+5)\exp(16P(t))(4L)^{9P(t)}.
+\end{equation}
+The same proof works under a zero-free rectangle hypothesis if all disks used are inside the verified height range.
+\end{lemma}
+\begin{proof}
+Center the disk at $s_0=2+it$ and let $g(z)=(s_0+z-1)\zeta(s_0+z)$. The Euler product gives $|g(0)|>1/2$. On $|z|\le1.9$, the elementary zeta integral bound gives $|g(z)|\le M_t=10(|t|+5)^2$. Thus Jensen's formula bounds the number of zeros in $|z|<1.7$ by $P(t)/\log(19/17)<9P(t)$; the strict inequality follows from $\log(19/17)>1/9$. Remove these zeros using Blaschke factors for radius $R=1.7$,
+$B_b(z)=R(z-b)/(R^2-\bar b z)$. The quotient $q(z)=g(z)/\prod_b B_b(z)$ is zero-free inside the disk, $|q|\le M_t$ and $|q(0)|>1/2$. Harnack applied to $\log(M_t/|q|)$ on $|z|\le1.5$ yields $\log(M_t/|q(z)|)\le16P(t)$. In particular $1/|q(z)|\le e^{16P(t)}$ there. At $z=\sigma-2$, the distance to each removed zero is at least $1/L$, hence $|B_b(z)|\ge1/(4L)$. Restoring the factors and using $|s-1|\le |t|+5$ gives \eqref{eq:local}. Zeros on the boundary cause no difficulty: the quotient is holomorphic and zero-free on the open disk, and the maximum modulus bound follows by continuity on its boundary.
+\end{proof}
+\begin{theorem}[Explicit all-scale smoothed bound]\label{thm:quant}
+Under RH, put $L=\log X\ge1$, $B=16+9\log(4L)$ and $m_0=2B+1$. Then
+\begin{equation}\label{eq:explicit}
+ \frac{|V^*(X)|}{\sqrt X}\le 100\,20^B(5+\sqrt{2m_0})^{m_0}.
+\end{equation}
+Consequently for fixed $K$,
+\begin{equation}\label{eq:quantexp}
+ |\J_K(X)|\le \exp\{9\log\log X\,\log\log\log X+O_K(\log\log X)\}
+\end{equation}
+as $X\to\infty$.
+\end{theorem}
+\begin{proof}
+Shift \eqref{eq:smooth} to $\sigma_0=1/2+1/L$; if $\sigma_0>1$ choose the initial abscissa to its right. On the shift region Lemma \ref{lem:recip} and the Euler product give polynomial growth in height for fixed $L$, and RH excludes poles. Equation \eqref{eq:local} bounds the reciprocal on the target line by $20^B(|t|+5)^{m_0}$. The remaining factors in \eqref{eq:smooth}, excluding the power of $X$ and Gaussian decay, have absolute value at most $24$ because $1/2\le\sigma_0\le3/2$. Since $X^{\sigma_0-1/2}=e$, the normalized integral is at most
+\[
+ \frac{24e}{2\pi}20^B\int_{\R}e^{-t^2/2}(|t|+5)^{m_0}\dd t.
+\]
+For $t\ge0$, the maximum of $(t+5)^{m_0}e^{-t^2/4}$ occurs at $t(t+5)=2m_0$, thus at $t\le\sqrt{2m_0}$. Splitting the Gaussian in half bounds the integral by $2\sqrt\pi(5+\sqrt{2m_0})^{m_0}$. The prefactor $24e/\sqrt\pi<100$ proves \eqref{eq:explicit}. Taking logarithms, $B=9\log L+O(1)$ and $m_0=18\log L+O(1)$ give $9\log L\log\log L+O(\log L)$. Equation \eqref{eq:reconstruction} proves \eqref{eq:quantexp}.
+\end{proof}
+
+\begin{corollary}[Original explicit cutoff, with no upper endpoint]\label{cor:old}
+Let $L=\log X\ge2\cdot10^7$, $H=\lceil\sqrt X e^{2\sqrt L}\rceil$ and $T=4\sqrt L$. Under RH,
+\begin{equation}\label{eq:oldbound}
+ |\J_{H,T}(X)|\le e^{3\sqrt L}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For the original cutoff, the linear term in the proof of Theorem \ref{thm:reconstruction} is at most $4(L+2)e^{2\sqrt L}$ after normalization, using only $|\mu|\le1$ and $H\le2\sqrt X e^{2\sqrt L}$. In \eqref{eq:tail} take $A=4\sqrt L$ and $d=2\sqrt L$. Its exponential after normalization is at most $\exp(-15L/2+4\sqrt L)$, so the normalized omitted square is less than $1$ for $L\ge10^4$. The vertical tail $20He^{-T^2/2}/T$ is also less than $1$ there. Consequently
+\[
+ |\J_{H,T}(X)+V^*(X)/\sqrt X|\le10(L+2)e^{2\sqrt L}.
+\]
+For $p=\log L\ge16$, the parameters in \eqref{eq:explicit} satisfy $B\le11p$ and $m_0\le23p$. Also $\log(5+\sqrt{46p})\le p/2$ (check at $p=16$ and differentiate). Thus the logarithm of the explicit upper bound in \eqref{eq:explicit} is at most
+\[
+ \log100+33p+\tfrac{23}{2}p^2\le14p^2.
+\]
+At $L_0=2\cdot10^7$ one has $16<\log L_0<17$ and $14\cdot17^2<\sqrt{L_0}$. The ratio $(\log L)^2/\sqrt L$ decreases for $L>e^4$, so the smoothed term is at most $e^{\sqrt L}$ on the entire asserted range. Similarly $\log(20(L+2))/\sqrt L$ is decreasing there and less than $1$ at $L_0$. The reconstruction error is therefore at most $e^{3\sqrt L}/2$, and $e^{\sqrt L}\le e^{3\sqrt L}/2$. Adding proves \eqref{eq:oldbound}. Unlike a finite-height verification, the imported RH supplies the needed zero exclusion at arbitrary heights.
+\end{proof}
+
+\section{Weighted inert-prime sums under Dirichlet GRH}
+As a separate application, we consider an inert-prime sum with the modulus and auxiliary primes used in the original research note. Set $q=18480$, let $D$ be a prime with $D\equiv9239\pmod q$, and write $\chi_D$ for the Legendre character modulo $D$. Since $D\nmid q$, the twists below are nonprincipal. Define
+\begin{align}
+ S_D(y)&=\sum_{m\le y,\,m\equiv1\bmod q}\Lambda(m)(1-\chi_D(m))(m^{-1}-y^{-1}),\label{eq:SD}\\
+ R_D(y)&=S_D(y)-\frac{\log y}{\varphi(q)}-c_D,\label{eq:RD}\\
+ A_D(u)&=\frac1{\sqrt{2\pi}}\int_0^\infty e^vR_D(e^v)e^{-(v-u)^2/2}\dd v.\label{eq:AD}
+\end{align}
+Here $c_D=\lim_{y\to\infty}(S_D(y)-\log y/\varphi(q))$. The relevant one-sided estimate is $A_D(an^{2/3})\ll_{D,\beta}e^{\beta an^{2/3}}$ for every $\beta>1/2$. The factor $1/[s(s-1)]$ supplied by the weight leads to an absolutely convergent sum over zeros and makes it possible to reach the endpoint exponent $1/2$, without any zero-density theorem.
+
+\begin{theorem}[Square-root inert-prime remainder]\label{thm:inert}
+Assume Dirichlet GRH. For each fixed eligible $D$, it implies the existence of $c_D$ and
+\begin{equation}\label{eq:inert}
+ R_D(y)=O_{q,D}(y^{-1/2}),\qquad A_D(u)=O_{q,D}(e^{u/2})\quad(y\ge1,\ u\ge0).
+\end{equation}
+Both conclusions hold with ordinary primes only, after adjusting $c_D$ by the absolutely convergent prime-power constant. For any fixed nonempty finite family $\mathcal P$ of eligible primes, its average satisfies
+\begin{equation}\label{eq:family}
+ \left|\frac1{|\mathcal P|}\sum_{D\in\mathcal P} A_D(an^{2/3})\right|\ll_{q,\mathcal P} e^{an^{2/3}/2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $\mathcal L_D(s)$ for the Dirichlet series of the nonnegative coefficients in \eqref{eq:SD}. For $\Rea s>1$, character orthogonality gives
+\begin{equation}\label{eq:LD}
+ \mathcal L_D(s)=\frac1{\varphi(q)}\sum_{\psi\bmod q}\left[-\frac{L'}{L}(s,\psi)+\frac{L'}{L}(s,\psi\chi_D)\right].
+\end{equation}
+Every twisted character is nonprincipal since its component modulo $D$ is nonprincipal. Thus the only pole at $1$ is of residue $1/\varphi(q)$, and GRH puts every other pole in $0<\Rea s<1$ on the critical line. The absolutely convergent smoothed Perron inversion is
+\begin{equation}\label{eq:perron}
+ S_D(y)=\frac1{2\pi i}\int_{(2)}\mathcal L_D(s)\frac{y^{s-1}}{s(s-1)}\dd s.
+\end{equation}
+Indeed the inverse Mellin kernel of $1/[s(s-1)]$ is $(x-1)_+$; at $x=1$ its value is zero. This proves the identity for every $y\ge1$, including integer endpoints.
+
+\emph{Contour shift.} The contour shift in \eqref{eq:perron} uses only the standard local logarithmic derivative formula and unit-height zero count for fixed Dirichlet conductors (e.g. \cite{davenport,mv}). For each primitive $L$-function, and $1/4\le\sigma\le2$ at large $|t|$, the logarithmic derivative is the sum of $(s-\rho)^{-1}$ over zeros with $|\Ima\rho-t|\le1$, plus $O_{q,D}(\log(2+|t|))$, and the number of these zeros is $O_{q,D}(\log(2+|t|))$. Imprimitive Euler-factor derivatives are bounded on $\sigma\ge1/4$. On the line $\sigma=1/4$ every critical-line zero is at distance at least $1/4$, giving $O_{q,D}(\log(2+|t|))$ there. Choose heights $T_j\to\infty$ such that $\pm T_j$ stay a distance $\gg_{q,D}1/\log T_j$ from all relevant zero ordinates (remove intervals of that radius from $[j,j+1]$, using the zero count and a sufficiently small fixed radius coefficient). On the horizontal segments the logarithmic derivative is then $O_{q,D}(\log^2 T_j)$. The kernel in \eqref{eq:perron} is $O_y(T_j^{-2})$ there, and those integrals vanish. The new vertical integral is absolutely convergent and $O_{q,D}(y^{-3/4})$.
+
+\emph{Residues.} At $s=1$, expand $\mathcal L_D(s)=\varphi(q)^{-1}(s-1)^{-1}+b_D+O(s-1)$. The double pole in \eqref{eq:perron} contributes $\log y/\varphi(q)+b_D-1/\varphi(q)$. Put $c_D=b_D-1/\varphi(q)$. For a pole $\rho$ on the critical line let $r_D(\rho)$ be the residue of $\mathcal L_D$. The contour shift yields
+\begin{equation}\label{eq:zerosum}
+ R_D(y)=\sum_{\Rea\rho=1/2}\frac{r_D(\rho)y^{\rho-1}}{\rho(\rho-1)}+O_{q,D}(y^{-3/4}).
+\end{equation}
+The zero sum converges absolutely after collecting residues (or summing over the finitely many constituent functions with multiplicity): $\sum_\rho |r_D(\rho)|/|\rho(\rho-1)|<\infty$ by the unit-height zero count, and $|\rho(\rho-1)|=1/4+(\Ima\rho)^2$. Thus $|R_D(y)|\ll_{q,D}y^{-1/2}$. In particular the definition of $c_D$ by a limit is valid. This proves a log-free remainder, stronger than the bound $O_{q,D}(y^{-1/2}\log^2(2y))$ obtainable by partial summation from the usual GRH prime-number theorem.
+
+\emph{Removing higher prime powers.} For prime powers with exponent $k\ge2$, the Chebyshev bound $\sum_{p\le z}\log p\ll z$ gives
+\[\sum_{p^k\le y,\,k\ge2}\log p\ll \sqrt y+y^{1/3}\log(2y)\ll\sqrt y.\]
+Their weighted limiting constant is absolutely convergent; the difference of the prime-power contribution from that constant is bounded by
+\[
+ 2\sum_{p^k>y,\,k\ge2}\frac{\log p}{p^k}+\frac2y\sum_{p^k\le y,\,k\ge2}\log p\ll y^{-1/2}
+\]
+by partial summation, uniformly in $D$. Subtracting it preserves the same error bound for the prime-only remainder.
+
+\emph{Gaussian smoothing and averaging.} In \eqref{eq:AD} the estimate $|e^vR_D(e^v)|\ll_{q,D}e^{v/2}$ gives $|A_D(u)|\ll_{q,D}e^{u/2+1/8}$ by extending the Gaussian integral of the positive majorant to all real $v$. This proves \eqref{eq:inert} and, by finite averaging, \eqref{eq:family}. The proof holds for a family fixed before $n\to\infty$ and asserts no uniformity for a growing family. Under GRH, every eligible prime already satisfies the twist-avoidance requirement for every $\beta>1/2$; the prime number theorem in progressions gives abundance. No density estimate is needed for this conclusion.
+\end{proof}
+
+\section{Mean-square Farey asymptotics and the weak Mertens conjecture}\label{sec:mean-square}
+The pointwise estimates in Section~5 use RH alone, together with the cited quantitative estimates for $M$. A different approach exploits the positivity of \eqref{eq:matrix} and mean-square information about $M$, rather than a uniform envelope. It yields a characterization of the weak Mertens conjecture and, under a stronger hypothesis on the negative moments of $\zeta'$, an asymptotic formula in natural density. These additional hypotheses are not consequences supplied by the cited RH theorem.
+
+Write $m_n=\sum_{q\le n}\varphi(q)$, $Q(n)=12m_nE(n)+1$, and, for $G=M$ or $F$, put
+\[
+ I_G(X)=\int_1^X |G(t)|^2\frac{\dd t}{t^2}.
+\]
+All functions defined by summation over integers are taken to be zero for $0<t<1$. Recall that $m_n\sim 3n^2/\pi^2$.
+
+\subsection{The weak Mertens conjecture in Farey form}
+\begin{theorem}\label{thm:weak-mertens}
+Without assuming RH, the following conditions are equivalent:
+\begin{align}
+ I_M(X)&\ll\log(2X) &&(X\ge1),\label{eq:wm}\\
+ I_F(X)&\ll\log(2X) &&(X\ge1),\label{eq:wf}\\
+ \sum_{N<n\le2N} E(n)&\ll\log(2N) &&(N\in\N).\label{eq:we}
+\end{align}
+In particular, the weak Mertens conjecture is equivalent to a bound of order $(\log N)/N$ for the dyadic mean of the Farey mean-square discrepancy.
+\end{theorem}
+\begin{proof}
+The convolution $F(x)=\sum_{a\le x}a^{-1}M(x/a)$ has the inverse $M(x)=\sum_{a\le x}\mu(a)a^{-1}F(x/a)$. Minkowski's inequality in $L^2([1,X],t^{-2}\dd t)$, followed by $t=au$, gives
+\[
+ I_F(X)^{1/2}\le\sum_{a\le X}a^{-3/2}I_M(X/a)^{1/2}
+ \le\zeta(3/2)I_M(X)^{1/2}.
+\]
+The inverse convolution gives the same bound with $M,F$ interchanged. This proves the equivalence of \eqref{eq:wm} and \eqref{eq:wf}.
+
+For any sequence of complex numbers $r(j)$, the identity $\lfloor n/d\rfloor=j$ restricts $n$ to the $d$ integers $jd\le n<(j+1)d$. Since $0<w(d)\le1$, for integral $Y\ge1$ we have
+\begin{equation}\label{eq:average-operator}
+\begin{split}
+ \sum_{n\le Y}\sum_{d\le n}w(d)|r(\lfloor n/d\rfloor)|^2
+ &\le \sum_{j\le Y}|r(j)|^2\sum_{d\le Y/j}d\\
+ &\ll Y^2\sum_{j\le Y}\frac{|r(j)|^2}{j(j+1)}.
+\end{split}
+\end{equation}
+In particular, taking $r(j)=F(j)$ and using the step-function convention gives $\sum_{n\le Y}Q(n)\ll Y^2 I_F(Y+1)$. The relation $m_n\asymp n^2$ proves \eqref{eq:we} from \eqref{eq:wf}.
+
+Conversely, for $1\le j\le\sqrt n/2$ the interval $(n/(j+1),n/j]$ has length $n/(j(j+1))\ge2$ for sufficiently large $n$. Its integer count is at least half its length, and $w(d)\ge1/\zeta(2)$. Thus
+\begin{equation}\label{eq:lower-operator}
+ Q(n)\gg n\sum_{1\le j\le\sqrt n/2}\frac{|F(j)|^2}{j(j+1)}
+ =n I_F(\lfloor\sqrt n/2\rfloor+1).
+\end{equation}
+For $N<n\le2N$, this implies $Q(n)\gg N I_F(\sqrt N/2)$, whereas \eqref{eq:we} and $m_n\ll N^2$ give $\sum_{N<n\le2N}Q(n)\ll N^2\log(2N)$. It follows that $I_F(\sqrt N/2)\ll\log(2N)$. Taking $N=\lceil4X^2\rceil$ and using monotonicity yields \eqref{eq:wf}.
+\end{proof}
+
+\subsection{A negative-moment hypothesis and its spectral consequences}
+In the remainder of this section assume RH, simplicity of the nontrivial zeros, and the negative-moment hypothesis
+\begin{equation}\label{eq:negative-moment}
+ J_{-1}(T):=\sum_{0<\gamma\le T}\frac1{|\zeta'(\rho)|^2}\ll T,
+ \qquad \rho=\tfrac12+i\gamma.
+\end{equation}
+The last condition is the upper-bound form of a conjecture of Gonek and Hejhal used by Ng~\cite{ng}. We need neither linear independence of the zero ordinates nor a full asymptotic for $J_{-1}(T)$. By Ng's Theorem~1(i), (iv), and the mean-square approximation in Lemma~10 of the arXiv version of~\cite{ng}, the following estimates hold:
+\begin{gather}
+ M(x)\ll\sqrt x(1+\log x)^{3/2},\qquad I_M(X)\ll\log(2X),\label{eq:ng-pointwise}\\
+ \lim_{T\to\infty}\limsup_{Y\to\infty}\frac1Y\int_0^Y
+ |U(u)-P_{M,T}(u)|^2\dd u=0,\label{eq:ng-mean}\\
+ U(u)=\e^{-u/2}M(\e^u),\qquad
+ P_{M,T}(u)=\sum_{|\gamma|\le T}\frac{\e^{i\gamma u}}{\rho\zeta'(\rho)}.\notag
+\end{gather}
+In \eqref{eq:ng-mean}, the estimates on $u\ge\log 2$ in~\cite{ng} suffice; the compact initial interval does not affect the limit. These are external inputs. The following arguments transfer them to $F$ and then to $E(n)$.
+
+\begin{lemma}\label{lem:farey-spectrum}
+Under the hypotheses above, set
+\begin{gather}
+ P_T(u)=\sum_{|\gamma|\le T}c_\rho\e^{i\gamma u},\qquad
+ c_\rho=\frac{\zeta(1+\rho)}{\rho\zeta'(\rho)},\label{eq:spectral-coeff}\\
+ \kappa_F=\sum_\rho |c_\rho|^2=2\sum_{\gamma>0}|c_\rho|^2.
+ \label{eq:kappa}
+\end{gather}
+Then $0<\kappa_F<\infty$, and
+\begin{align}
+ \lim_{T\to\infty}\limsup_{Y\to\infty}\frac1Y\int_0^Y
+ |\e^{-u/2}F(\e^u)-P_T(u)|^2\dd u&=0,\label{eq:f-mean}\\
+ I_F(X)&\sim\kappa_F\log X.\label{eq:f-asymptotic}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $U$ be zero on the negative real axis. The convolution for $F$ reads
+\[
+ \e^{-u/2}F(\e^u)=\sum_{a\ge1}a^{-3/2}U(u-\log a).
+\]
+For a locally square-integrable function $h$ on $[0,\infty)$, write
+\[\|h\|_Y=\left(\frac1Y\int_0^Y |h(u)|^2\dd u\right)^{1/2}.\]
+Since $I_M(\e^Y)\ll1+Y$, for $Y\ge1$ the norm of every shifted $U(u-\log a)$ is bounded by a constant independent of $a,Y$. Fix a finite integer cutoff $A$. For each $a\le A$, \eqref{eq:ng-mean} applies after translation: the additional interval $[-\log a,0]$ is compact, and the omitted terminal interval cannot increase the integral. By Minkowski, the contribution of the errors from $a\le A$ has limiting norm at most $\zeta(3/2)$ times the limsup norm of the error in \eqref{eq:ng-mean}. The tail for $U$ is $O(\sum_{a>A}a^{-3/2})$, uniformly in $Y$. The tail for the trigonometric polynomial is $O_T(\sum_{a>A}a^{-3/2})$, since $P_{M,T}$ is bounded. First let $Y\to\infty$, then $A\to\infty$ at fixed $T$. The full translated polynomial has the multiplier
+\[\sum_{a\ge1}a^{-3/2-i\gamma}=\zeta(1+\rho),\]
+giving \eqref{eq:f-mean} as $T\to\infty$.
+
+By \eqref{eq:negative-moment}, dyadic summation gives $\sum_{\gamma>T}|c_\rho|^2\ll1/T$ for $T\ge2$, because $|\zeta(1+\rho)|\le\zeta(3/2)$. The sum is positive since $\zeta(1+\rho)\ne0$ and there are nontrivial zeros. Distinct frequencies in each finite polynomial satisfy
+\[
+ \lim_{Y\to\infty}\|P_T\|_Y^2=\kappa_{F,T}:=\sum_{|\gamma|\le T}|c_\rho|^2.
+\]
+The reverse triangle inequality for norms, \eqref{eq:f-mean} and $\kappa_{F,T}\to\kappa_F$ prove \eqref{eq:f-asymptotic} upon setting $Y=\log X$.
+\end{proof}
+
+\subsection{The asymptotic for almost all orders}
+\begin{theorem}\label{thm:farey-density}
+Under RH, simplicity and \eqref{eq:negative-moment}, define
+\begin{equation}\label{eq:farey-constant}
+ C_F=\frac{\pi^2}{18\zeta(3)}\sum_{\gamma>0}
+ \frac{|\zeta(1+\rho)|^2}{|\rho\zeta'(\rho)|^2}.
+\end{equation}
+Then $C_F$ is finite and positive, and
+\begin{equation}\label{eq:dyadic-convergence}
+ \lim_{N\to\infty}\frac1N\sum_{N<n\le2N}
+ \left|\frac{nE(n)}{\log n}-C_F\right|=0.
+\end{equation}
+Consequently,
+\begin{gather}
+ E(n)\sim C_F\frac{\log n}{n}\quad\text{in natural density},\label{eq:almost-all}\\
+ \sum_{N<n\le2N} E(n)\sim C_F(\log 2)\log N.\label{eq:dyadic-asymptotic}
+\end{gather}
+Here convergence in natural density means that for each $\varepsilon>0$ the proportion of integers $n\le X$, $n\ge2$, with $|nE(n)/\log n-C_F|>\varepsilon$ tends to zero. Equivalently one can omit a single set of natural density zero and obtain the asymptotic along its complement.
+\end{theorem}
+\begin{proof}
+The arithmetic weight in \eqref{eq:matrix} satisfies
+\begin{equation}\label{eq:weight-mean}
+ \sum_{d\le x}w(d)=\sum_{a\le x}\frac{\mu(a)}{a^2}\left\lfloor\frac xa\right\rfloor
+ =\frac{x}{\zeta(3)}+O(1).
+\end{equation}
+Indeed the floor error is bounded by $\sum a^{-2}$ and extending the main series costs $O(x^{-1})$. For fixed $T$, let $H_T(t)=\sqrt t\,P_T(\log t)$ for $t\ge1$, and put
+\[
+ Q_T(n)=\sum_{d\le n}w(d)|H_T(n/d)|^2
+ =n\sum_{d\le n}\frac{w(d)}d|P_T(\log(n/d))|^2.
+\]
+Expanding the finite square, the diagonal frequencies contribute
+\[\kappa_{F,T}\sum_{d\le n}\frac{w(d)}d=\frac{\kappa_{F,T}}{\zeta(3)}\log n+O_T(1).\]
+For each nonzero frequency difference $\lambda$, partial summation in \eqref{eq:weight-mean} gives
+\[\sum_{d\le n}w(d)d^{-1-i\lambda}=O_\lambda(1),\]
+since the integral of $t^{-1-i\lambda}$ is bounded. Therefore
+\begin{equation}\label{eq:finite-energy}
+ \frac{Q_T(n)}{n}=\frac{\kappa_{F,T}}{\zeta(3)}\log n+O_T(1).
+\end{equation}
+
+To compare the finite and full energies, set
+\[
+ R_T(n)=\sum_{d\le n}w(d)|F(n/d)-H_T(n/d)|^2,
+ \qquad r_T(j)=F(j)-H_T(j).
+\]
+Since $H_T'(t)=O_T(t^{-1/2})$, for $j\le t<j+1$ we have $H_T(t)-H_T(j)=O_T(j^{-1/2})$. The function $F$ is constant there. Consequently
+\[
+ \sum_{j\le Y}\frac{|r_T(j)|^2}{j(j+1)}
+ \le 2\int_1^{Y+1}|F(t)-H_T(t)|^2\frac{\dd t}{t^2}+O_T(1).
+\]
+Also $R_T(n)\le2\sum_{d\le n}w(d)|r_T(\lfloor n/d\rfloor)|^2+O_T(n)$, by the same derivative bound. Applying \eqref{eq:average-operator} with $Y=2N$ and then \eqref{eq:f-mean}, we obtain
+\begin{equation}\label{eq:residual-mean}
+ \lim_{T\to\infty}\limsup_{N\to\infty}\frac1N
+ \sum_{N<n\le2N}\frac{R_T(n)}{n\log n}=0.
+\end{equation}
+In detail, the mean on the left before taking limits is bounded by a constant times $(\log N)^{-1}\int_1^{2N+1}|F-H_T|^2t^{-2}\dd t+O_T(1/\log N)$, and the substitution $t=\e^u$ reduces the integral to \eqref{eq:f-mean}.
+
+The vectors with coordinates $\sqrt{w(d)}F(n/d)$ and $\sqrt{w(d)}H_T(n/d)$ give the norm inequality
+\[
+ |Q(n)-Q_T(n)|\le \sqrt{R_T(n)}(\sqrt{Q(n)}+\sqrt{Q_T(n)}).
+\]
+The dyadic mean of $Q(n)/(n\log n)$ is bounded by Theorem~\ref{thm:weak-mertens} and \eqref{eq:ng-pointwise}. The corresponding limsup for $Q_T$ is bounded independently of $T$, by \eqref{eq:finite-energy} and $\kappa_{F,T}\le\kappa_F$. Divide the displayed norm inequality by $n\log n$ and use Cauchy--Schwarz on the dyadic mean. Equation \eqref{eq:residual-mean} shows that this mean absolute error tends to zero in the successive limits $N\to\infty$, $T\to\infty$. Thus \eqref{eq:finite-energy} proves
+\[
+ \lim_{N\to\infty}\frac1N\sum_{N<n\le2N}
+ \left|\frac{Q(n)}{n\log n}-\frac{\kappa_F}{\zeta(3)}\right|=0.
+\]
+Now $nE(n)/\log n=\frac{n^2}{12m_n}\frac{Q(n)-1}{n\log n}$ and $n^2/(12m_n)\to\pi^2/36$ uniformly on these blocks. The mean bound just proved controls the multiplication error. This proves \eqref{eq:dyadic-convergence}, with $C_F=\pi^2\kappa_F/(36\zeta(3))$.
+
+Markov's inequality gives convergence in proportion on each dyadic block. Summing the geometric sequence of earlier blocks gives convergence in natural density on initial segments. A diagonal choice of increasing block thresholds, with tolerances decreasing to zero, produces one exceptional set of density zero. Finally, multiply the error in \eqref{eq:dyadic-convergence} by $\log n/n\ll\log N/N$ and sum: the resulting error is $o(\log N)$. Since $\sum_{N<n\le2N}(\log n)/n\sim(\log 2)\log N$, we obtain \eqref{eq:dyadic-asymptotic}.
+\end{proof}
+
+\subsection{Pointwise bounds and the remaining gap}
+\begin{corollary}\label{cor:pointwise-moments}
+Under the hypotheses of Theorem~\ref{thm:farey-density},
+\begin{gather}
+ |F(x)|\ll\sqrt x(1+\log x)^{3/2},\qquad
+ E(n)\ll\frac{(1+\log n)^4}{n},\label{eq:pointwise-polylog}\\
+ \liminf_{n\to\infty}\frac{nE(n)}{\log n}\ge\frac{C_F}{2}.\label{eq:lower-constant}
+\end{gather}
+In particular the logarithmic order is a uniform lower bound and is attained asymptotically for almost all orders, although the matching uniform upper bound is not established here.
+\end{corollary}
+\begin{proof}
+The estimate for $F$ follows by convolution from \eqref{eq:ng-pointwise}, using $\sum a^{-3/2}<\infty$. The quadratic identity then gives $Q(n)\ll n\sum_{d\le n}d^{-1}(1+\log(n/d))^3\ll n(1+\log n)^4$. This proves \eqref{eq:pointwise-polylog}.
+
+For the lower bound, fix $0<\alpha<1/2$ and let $J=\lfloor n^\alpha\rfloor$. Retaining only the terms with $1\le\lfloor n/d\rfloor\le J$, use \eqref{eq:weight-mean} to obtain
+\begin{align*}
+ Q(n)&\ge\sum_{j\le J}|F(j)|^2\sum_{n/(j+1)<d\le n/j}w(d)\\
+ &=\frac{n}{\zeta(3)}I_F(J+1)+O\left(\sum_{j\le J}|F(j)|^2\right).
+\end{align*}
+The error is $O(J^2(1+\log J)^3)=o(n\log n)$ for fixed $\alpha$. By \eqref{eq:f-asymptotic}, the main term is asymptotic to $\alpha\kappa_F n\log n/\zeta(3)$. Passing to the liminf and then letting $\alpha\uparrow1/2$ gives \eqref{eq:lower-constant}.
+\end{proof}
+
+\begin{remark}
+The pointwise bound of Theorem~\ref{thm:rh} with the Bui--Florea--Heycock envelope has the form $n^{-1}\exp(O(\sqrt{\log n/\log\log n}))$ and requires only RH and the cited preprint estimate. Equation~\eqref{eq:pointwise-polylog} is asymptotically stronger, but relies on \eqref{eq:negative-moment}. Theorem~\ref{thm:farey-density} provides the sharper logarithmic asymptotic for almost all orders under this additional hypothesis. There is no assertion of a matching pointwise upper bound $E(n)\ll(\log n)/n$: even the first Fourier mode in Lemma~\ref{lem:farey} shows that such a bound would imply $M(n)\ll\sqrt{n\log n}$. Neither this estimate nor \eqref{eq:negative-moment} is proved in the present article. The results of this section are derived from the stated inputs, without a claim of priority over the entire Farey literature.
+\end{remark}
+
+\section{Conclusion}
+The unconditional reconstruction and sampling theorems isolate the exact zero-boundary exponent from signed Farey data on sparse scales. Sections~5 and~6 give quantitative consequences of the cited RH and GRH results, including the Gaussian estimate~\eqref{eq:quantexp}, the explicit bound in Corollary~\ref{cor:old}, and the fixed-family weighted prime estimate without a zero-density input. No uniformity for growing families is asserted.
+
+Section~\ref{sec:mean-square} characterizes the weak Mertens conjecture in Farey terms without RH. Under the additional negative-moment hypothesis it yields a polylogarithmic pointwise upper bound, a logarithmic lower bound, and an explicit asymptotic in natural density. The matching uniform upper bound remains open in this treatment. The consequences for transport, Sobolev quadrature, rank prediction and interval counts are developed in Section~\ref{subsec:applications}, with the same spectral constant and hypotheses. The full argument has not been independently refereed. We claim neither an independent proof of RH or GRH nor priority over the full literature.
+
+\Needspace{6\baselineskip}
+\section{External inputs and scope}\label{sec:external-inputs}
+The identities and inequalities in Section~\ref{subsec:applications} are unconditional; their asymptotic and quantitative consequences inherit the hypotheses of the Farey bounds they use. Sections~2--4 do not assume RH. In Sections~5 and~6 we invoke, respectively, RH for $\zeta$ and GRH for primitive Dirichlet $L$-functions. The external source is the manuscript of OpenAI~\cite{openai}, dated 11 December 2026, with its accompanying formal development at commit \texttt{0a7d702ba75d}. The classical theorem is \texttt{riemannHypothesis} in the namespace \path{OAI.NumberTheory.ExtendedRiemannHypothesis}, of type Mathlib's \texttt{RiemannHypothesis}. The primitive Dirichlet theorem is \path{OAI.NumberTheory.GRH.generalized_riemann_hypothesis}. The verification reports of Sutherland and Rubinstein~\cite{sutherland,rubinstein} describe compilation, axiom audits, statement comparison, and independent kernel checks of the external formal development. We cite those results; we do not reproduce the external proof or its verification. For imprimitive characters, the additional Euler factors have no zeros in $\Rea s>0$, so the standard reduction to primitive characters applies.
+
+The quantitative Mertens inputs in Theorem~\ref{thm:rh} are Soundararajan~\cite{sound}, Balazard and de Roton~\cite{balazard}, and, for the strongest envelope stated there, the October 2026 preprint of Bui, Florea and Heycock~\cite{bfh}. We use these estimates by citation; we do not independently verify their proofs. The Gaussian estimate of Theorem~\ref{thm:quant} needs only RH and does not depend on those refined Mertens results.
+
+The mean-square equivalence in Theorem~\ref{thm:weak-mertens} is unconditional. The spectral asymptotic and improved pointwise estimates in Section~\ref{sec:mean-square} use RH, simplicity, and the additional conjectural bound \eqref{eq:negative-moment}. Ng~\cite{ng} supplies the pointwise Mertens and mean-square approximation estimates (Theorem~1 and Lemma~10 of the arXiv version); we prove their transfer to the Farey quantities. The external RH/GRH theorems do not supply this negative-moment hypothesis.
+
+Our aim is a self-contained derivation of the Farey consequences from these stated inputs. In particular, using RH to establish an RH-equivalent Farey criterion is a proof of the criterion by citation, not an independent proof of RH.
+
+\subsection*{Acknowledgment and preparation note}
+This manuscript was prepared with AI assistance, including mathematical exposition and proof development. The \href{https://josiahpark.github.io/farey-lean-formalization/\#A6}{Lean companion} records the scope of the formal verification.
+For \eqref{eq:app-transport}, the declaration \path{Farey.transport_formula}
+states the attained minimum over Borel measures split by source cell
+and target index. To relate this formulation to the usual one, restrict
+$\gamma(\,\cdot\,\times\{a_j\})$ to $I_i$ to form the $(i,j)$ entry.
+Conversely, summing the restricted entries against the corresponding
+target atoms reconstructs a coupling. Testing against $u_i(t)+v_j$
+fixes both marginals, since continuous functions determine finite
+measures on the closed cells and the source gives the endpoints zero mass.
+This identification with the usual Wasserstein notation is made here
+in prose. The main analytic results have not been formally verified.
+
+\begin{thebibliography}{99}
+\bibitem{franel} J. Franel, Les suites de Farey et le probl\`eme des nombres premiers, \emph{Nachr. Ges. Wiss. G\"ottingen, Math.-Phys. Kl.} (1924), 198--201.
+\bibitem{landau} E. Landau, Bemerkungen zu der vorstehenden Abhandlung von Herrn Franel, \emph{Nachr. Ges. Wiss. G\"ottingen, Math.-Phys. Kl.} (1924), 202--206.
+\bibitem{kanemitsu} S. Kanemitsu and M. Yoshimoto, Farey series and the Riemann hypothesis, \emph{Acta Arith.} 75 (1996), 351--374. \url{https://doi.org/10.4064/aa-75-4-351-374}.
+\bibitem{kim} S. Kim and A. Zaharescu, Metric properties of Farey series and connections to the Riemann hypothesis, \emph{Ramanujan J.} 67 (2025), article 51. \url{https://doi.org/10.1007/s11139-025-01104-8}.
+\bibitem{trefethen} L. N. Trefethen and J. A. C. Weideman, The exponentially convergent trapezoidal rule, \emph{SIAM Rev.} 56 (2014), 385--458. \url{https://doi.org/10.1137/130932132}.
+\bibitem{holtz} O. Holtz, \emph{The Riemann Hypothesis for humans}, arXiv:2612.03144, 2 December 2026. \url{https://arxiv.org/abs/2612.03144}.
+
+\bibitem{openai} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, manuscript dated 11 December 2026, released 12 December 2026; formal development, family 384, repository commit \texttt{0a7d702ba75d}. \href{https://github.com/openai/math/tree/0a7d702ba75d/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{Pinned manuscript directory}; \href{https://github.com/openai/math/blob/0a7d702ba75d/lean/docs/384.md}{formalization scope and theorem list}.
+\bibitem{sutherland} A. Sutherland, \emph{The extended Riemann hypothesis: verification status}, MIT, 12 December 2026, 21:00 UTC. \url{https://math.mit.edu/~drew/erh/}.
+\bibitem{rubinstein} M. O. Rubinstein, \emph{OpenAI's proof of the Extended Riemann Hypothesis}, University of Waterloo, verification status 12 December 2026. \url{https://www.math.uwaterloo.ca/~mrubinst/openai_erh/}; detailed checks: \url{https://mrubinst.github.io/openai-erh-lean-check/}.
+\bibitem{titchmarsh} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986, Theorem 14.25(C).
+\bibitem{sound} K. Soundararajan, Partial sums of the M\"obius function, \emph{J. Reine Angew. Math.} 631 (2009), 141--152. \url{https://arxiv.org/abs/0705.0723}.
+\bibitem{balazard} M. Balazard and A. de Roton, \emph{Notes de lecture de l'article ``Partial sums of the M\"obius function'' de Kannan Soundararajan}, arXiv:0810.3587, 2008. \url{https://arxiv.org/abs/0810.3587}.
+\bibitem{bfh} H. M. Bui, A. Florea and A. Heycock, \emph{Small values of the Riemann zeta-function near the critical line}, preprint, arXiv:2610.27591v1, 20 October 2026. \url{https://arxiv.org/abs/2610.27591v1}.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge University Press, 2007, Chapters 10 and 13.
+\bibitem{davenport} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H. L. Montgomery, Springer, 2000, chapters on zeros of Dirichlet $L$-functions and explicit formulae.
+\bibitem{lee} E. S. Lee and N. Leong, \emph{New explicit bounds for Mertens function and the reciprocal of the Riemann zeta-function}, arXiv:2208.06141. \url{https://arxiv.org/abs/2208.06141}.
+\bibitem{leong} N. Leong, On some effective results involving zeros of the Riemann zeta function, \emph{Bull. Aust. Math. Soc.} 111 (2025), 563--565. \url{https://doi.org/10.1017/S0004972725000188}.
+\bibitem{ng} N. Ng, The distribution of the summatory function of the M\"obius function, \emph{Proc. London Math. Soc.} (3) 89 (2004), 361--389. \url{https://doi.org/10.1112/S0024611504014741}; arXiv version: \url{https://arxiv.org/abs/math/0310381}.
+\bibitem{garcia-rank} R. Tom\'as Garc\'ia, New analytical formulas for the rank of Farey fractions and estimates of the local discrepancy, \emph{Mathematics} 13 (2025), 140. \url{https://doi.org/10.3390/math13010140}.
+\bibitem{garcia-local} R. Tom\'as Garc\'ia, A general lower bound for average local discrepancy and an application to the Farey sequence, \emph{Mathematics} 14 (2026), 2543. \url{https://doi.org/10.3390/math14142543}.
+\bibitem{garcia-resonance} R. Tom\'as Garc\'ia, Resonance gaps, discrepancies, and lines, \emph{Phys. Rev. Accel. Beams} 28 (2025), 114001. \url{https://doi.org/10.1103/2gfw-xckn}.
+\end{thebibliography}
+\end{document}
